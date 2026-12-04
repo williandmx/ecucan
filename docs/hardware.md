@@ -2,13 +2,13 @@
 
 ## Initial equipment
 
-Vgate vLinker FS USB, purchased from [Mercado Livre](https://www.mercadolivre.com.br/scanner-automotivo-vlinker-fs-vgate-usb-forscan-ford-obd2/up/MLBU3926895157). Physical unit, revision, firmware and arrival are not yet verified. Manufacturer: [Vgate product information](https://vgatemall.com/products-detail/i-19/).
+Vgate vLinker FS USB, purchased from [Mercado Livre](https://www.mercadolivre.com.br/scanner-automotivo-vlinker-fs-vgate-usb-forscan-ford-obd2/up/MLBU3926895157). The physical adapter communicated with the HR-V over USB. The hardware revision and vendor firmware version remain unverified. Manufacturer: [Vgate product information](https://vgatemall.com/products-detail/i-19/).
 
 | Capability | Current evidence |
 | --- | --- |
 | OBD-II physical connector | Manufacturer specification |
-| USB serial on Linux | FTDI driver support and community evidence; local qualification pending |
-| OBD-II diagnostics | Supported by adapter; exact vehicle data pending |
+| USB serial on Linux | Verified locally with the Linux ftdi_sio driver at 115200 baud |
+| OBD-II diagnostics | Read-only engine and emissions data verified on one HR-V. See the [diagnostic inventory](hrv-diagnostics.md) |
 | Bidirectional communication | Documented by vendor; protocol-dependent |
 | ECU firmware writing | SpeedLink reports Mazda bench success; Honda R18 unverified |
 | J2534 | Not established for this adapter |

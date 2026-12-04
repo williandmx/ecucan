@@ -2,7 +2,7 @@
 
 ## Purpose and map
 
-ECUCAN is a local-first automotive diagnostic research project for the Honda R18 1.8 engine family. The first adapter is the Vgate vLinker FS USB. The initial vehicle target is a Brazilian-market 2018 Honda; its exact model, ECU part number and calibration are unverified.
+ECUCAN is a local-first automotive diagnostic research project for the Honda R18 1.8 engine family. The first adapter is the Vgate vLinker FS USB. The initial vehicle target is a Brazilian-market 2017/2018 Honda HR-V 1.8 flex CVT. Its ECU part number and calibration are unverified.
 
 - `docs/architecture.md`: boundaries, interfaces and proposed stack.
 - `docs/hardware.md`: adapter qualification and limitations.
