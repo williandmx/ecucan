@@ -4,7 +4,7 @@ Status: proposed. Platform: Ubuntu LTS on a local host. No runtime versions or d
 
 ## Scope
 
-Start with a Brazilian-market 2018 Honda R18 1.8, using the purchased Vgate vLinker FS USB adapter. Identify the precise vehicle model, engine variant, transmission, ECU hardware and calibration before claiming vehicle-specific support. The application is local-first and must work offline.
+Start with a Brazilian-market 2017/2018 Honda HR-V 1.8 flex CVT, using the purchased Vgate vLinker FS USB adapter. Identify the precise engine variant, ECU hardware and calibration before claiming vehicle-specific support. The application is local-first and must work offline.
 
 ## Layers
 
