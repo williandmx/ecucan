@@ -4,11 +4,11 @@ Linux-first automotive diagnostics and ECU research, starting with the Honda R18
 
 ## Project status
 
-Planning and hardware qualification. No application code or vehicle-specific firmware programming support has been validated. The initial milestone is read-only diagnostics using a simulator and a local USB serial connection.
+A read-only scan on the Brazilian HR-V verified Linux USB communication, 36 current-data parameters and 18 stored monitor test results. Hardware qualification continues. No application code or vehicle-specific firmware programming support has been validated. The initial milestone is read-only diagnostics using a simulator and a local USB serial connection.
 
 ## Target
 
-- Brazilian-market 2018 Honda R18 1.8; exact vehicle model, ECU part number and calibration pending.
+- Brazilian-market 2017/2018 Honda HR-V 1.8 flex CVT (R18 family). ECU part number and calibration remain unverified.
 - Vgate vLinker FS USB, local Linux host, proposed Go application and Python research tooling.
 - Device discovery, OBD-II identification, DTCs, freeze frames, timestamped live data and diagnostic reports.
 - Research into documented Honda-specific calibration and authorized firmware updates, subject to exact compatibility and bench/recovery qualification.
@@ -19,6 +19,7 @@ Planning and hardware qualification. No application code or vehicle-specific fir
 | --- | --- |
 | [Architecture](docs/architecture.md) | Proposed components, boundaries and interfaces |
 | [Hardware](docs/hardware.md) | Purchased adapter, limitations and qualification |
+| [HR-V diagnostic inventory](docs/hrv-diagnostics.md) | Verified readings, emissions monitors and Honda-specific research |
 | [Roadmap](docs/roadmap.md) | Milestones and release gates |
 | [Backlog](docs/backlog.md) | Priorities and acceptance criteria |
 | [References](docs/references.md) | Upstream projects, evidence and license constraints |
