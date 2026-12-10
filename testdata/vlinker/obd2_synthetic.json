@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "origin": "synthetic",
+  "vehicle_profile": "generic-obd2-honda-r18-research",
+  "hardware_verified": false,
+  "description": "Headerless diagnostic payload examples with ASCII serial chunks, CR and prompt. Not captured from a Honda or vLinker; not a vehicle compatibility claim. Each case is independent.",
+  "scenarios": [
+    {
+      "id": "identity",
+      "request": "ATI",
+      "chunks": [
+        "ATI\r",
+        "vLinker FS SYNTHETIC\r",
+        ">"
+      ],
+      "expected": {
+        "status": "ok",
+        "identity": "vLinker FS SYNTHETIC"
+      },
+      "note": "Fictional identity, not an observed firmware response."
+    },
+    {
+      "id": "rpm_zero",
+      "request": "010C",
+      "chunks": [
+        "41 0C 00 00\r",
+        ">"
+      ],
+      "expected": {
+        "status": "ok",
+        "rpm": 0
+      }
+    },
+    {
+      "id": "rpm_cranking",
+      "request": "010C",
+      "chunks": [
+        "41 0",
+        "C 03 ",
+        "20\r",
+        ">"
+      ],
+      "expected": {
+        "status": "ok",
+        "rpm": 200
+      }
+    },
+    {
+      "id": "rpm_idle",
+      "request": "010C",
+      "chunks": [
+        "41 0C 0C 80\r>"
+      ],
+      "expected": {
+        "status": "ok",
+        "rpm": 800
+      }
+    },
+    {
+      "id": "coolant",
+      "request": "0105",
+      "chunks": [
+        "41 05 50\r>"
+      ],
+      "expected": {
+        "status": "ok",
+        "celsius": 40
+      }
+    },
+    {
+      "id": "module_voltage",
+      "request": "0142",
+      "chunks": [
+        "41 42 34 08\r>"
+      ],
+      "expected": {
+        "status": "ok",
+        "volts": 13.32
+      }
+    },
+    {
+      "id": "low_module_voltage",
+      "request": "0142",
+      "chunks": [
+        "41 42 20 D0\r>"
+      ],
+      "expected": {
+        "status": "ok",
+        "volts": 8.4
+      }
+    },
+    {
+      "id": "unsupported",
+      "request": "0123",
+      "chunks": [
+        "NO DATA\r>"
+      ],
+      "expected": {
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "id": "adapter_error",
+      "request": "010C",
+      "chunks": [
+        "CAN ERROR\r>"
+      ],
+      "expected": {
+        "status": "adapter_error"
+      }
+    },
+    {
+      "id": "malformed",
+      "request": "010C",
+      "chunks": [
+        "41 0C 03 ZZ\r>"
+      ],
+      "expected": {
+        "status": "invalid_response"
+      }
+    },
+    {
+      "id": "truncated",
+      "request": "010C",
+      "chunks": [
+        "41 0C 03\r>"
+      ],
+      "expected": {
+        "status": "invalid_response"
+      }
+    },
+    {
+      "id": "missing_prompt",
+      "request": "010C",
+      "chunks": [
+        "41 0C 03 20\r"
+      ],
+      "event": "timeout",
+      "expected": {
+        "status": "timeout",
+        "session": "failed",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "unplug",
+      "request": "010C",
+      "chunks": [
+        "41 0C"
+      ],
+      "event": "disconnect",
+      "expected": {
+        "status": "disconnected",
+        "session": "failed",
+        "automatic_retry": false
+      }
+    },
+    {
+      "id": "pending",
+      "request": "010C",
+      "chunks": [
+        "7F 01 78\r>"
+      ],
+      "expected": {
+        "status": "negative_or_pending",
+        "value": null
+      },
+      "note": "Synthetic protocol-layer edge case; do not infer Honda response-pending semantics."
+    }
+  ]
+}

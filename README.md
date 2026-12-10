@@ -22,6 +22,7 @@ Planning and hardware qualification. No application code or vehicle-specific fir
 | [Roadmap](docs/roadmap.md) | Milestones and release gates |
 | [Backlog](docs/backlog.md) | Priorities and acceptance criteria |
 | [References](docs/references.md) | Upstream projects, evidence and license constraints |
+| [vLinker and Honda simulation research](docs/vlinker-honda-simulation.md) | Offline test scenarios, upstream evidence and first physical test runbook |
 | [Development guide](docs/development-guide.md) | Toolchain and delivery requirements |
 | [ADRs](docs/adr/README.md) | Proposed architectural decisions |
 | [Agent instructions](AGENTS.md) | Codex scope and safety boundaries |
